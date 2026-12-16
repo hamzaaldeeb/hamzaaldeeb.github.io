@@ -948,11 +948,19 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 }
 @media (max-width:820px){
   .hero-blueprint-plan{width:clamp(475px,115vw,810px);top:2%;right:12px;translate:none;opacity:.56}
-  .hero-blueprint-model{width:clamp(246px,69vw,450px);left:-45px;bottom:2%;opacity:.38}
+  .hero-blueprint-model{width:clamp(246px,69vw,450px);left:-45px;bottom:26%;opacity:.38}
   .hero-blueprint::after{background:linear-gradient(180deg,#0c13236b 0%,#0c132379 28%,#0c1323d4 46%,#0c1323e9 62%,#0c1323c2 100%)}
 }
+.hero-motion-toggle{display:none}
 @media (prefers-reduced-motion:no-preference){
-  .hero-blueprint-art{animation:hero-blueprint-depth 4400ms ease-in-out both}
+  .hero-motion-toggle:not([hidden]){display:inline-flex;position:absolute;inset-inline-start:10px;bottom:3px;z-index:2;align-items:center;gap:4px;min-height:28px;padding:2px 7px;border:1px solid #7386ab;border-radius:5px;background:#101a2c;color:#e3eaf8;font:inherit;font-size:12px;cursor:pointer}
+  .hero-motion-toggle:focus-visible{outline:2px solid #f6ad28;outline-offset:2px}
+  .hero-motion-toggle .hero-motion-resume,.hero-motion-paused .hero-motion-pause{display:none}
+  .hero-motion-paused .hero-motion-resume{display:inline}
+  .hero-motion-paused .hero-blueprint-art,.hero-motion-paused .hero-blueprint-art img{animation-play-state:paused;transition:none}
+  .hero-blueprint-art{animation:hero-blueprint-depth 3400ms ease-in-out infinite}
+  .hero-blueprint-plan{animation:hero-blueprint-plan-drift 3400ms ease-in-out infinite}
+  .hero-blueprint-model{animation:hero-blueprint-model-drift 3400ms ease-in-out infinite}
 }
 @media (min-width:1071px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .hero-blueprint-art{
@@ -962,9 +970,20 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 }
 @keyframes hero-blueprint-depth{
   0%,100%{translate:0 0;scale:1}
-  50%{translate:0 -7px;scale:1.024}
+  50%{translate:0 -5px;scale:1.075}
 }
-@media print{.hero-blueprint{display:none}}
+@keyframes hero-blueprint-plan-drift{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-14px,7px) scale(1.035)}
+}
+@keyframes hero-blueprint-model-drift{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(20px,-16px) scale(1.055)}
+}
+@media (max-width:820px) and (prefers-reduced-motion:no-preference){
+  .hero-motion-toggle:not([hidden]){inset-inline-start:auto;inset-inline-end:9px;top:8px;bottom:auto}
+}
+@media print{.hero-blueprint,.hero-motion-toggle:not([hidden]){display:none}}
 </style>
 <!-- Pages deployment retry: 2026-11-11 -->
 </head>
@@ -1002,6 +1021,10 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
       <img class="hero-blueprint-model" src="hero-art/structural-model.svg" alt="" width="180" height="132">
     </div>
   </div>
+  <button type="button" class="hero-motion-toggle" hidden>
+    <span class="hero-motion-pause"><span aria-hidden="true">Ⅱ</span> <span class="ar">إيقاف حركة الخلفية</span><span class="en">Pause background motion</span></span>
+    <span class="hero-motion-resume"><span aria-hidden="true">▷</span> <span class="ar">تشغيل حركة الخلفية</span><span class="en">Resume background motion</span></span>
+  </button>
   <div class="wrap">
     <div class="avatar-wrap">
       <div class="avatar">
@@ -1902,8 +1925,14 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
   var hero=document.querySelector('.hero');
   var heroSheet=hero.querySelector('.hero-blueprint-art');
   var heroPointerMotion=window.matchMedia('(min-width:1071px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  var heroMotionToggle=hero.querySelector('.hero-motion-toggle');
+  heroMotionToggle.hidden=false;
+  heroMotionToggle.addEventListener('click',function(){
+    var paused=hero.classList.toggle('hero-motion-paused');
+    if(!paused) resetHeroPointer();
+  });
   hero.addEventListener('pointermove',function(event){
-    if(event.pointerType!=='mouse' || !heroPointerMotion.matches) return;
+    if(event.pointerType!=='mouse' || !heroPointerMotion.matches || hero.classList.contains('hero-motion-paused')) return;
     var bounds=hero.getBoundingClientRect();
     var x=((event.clientX-bounds.left)/bounds.width-.5)*2;
     var y=((event.clientY-bounds.top)/bounds.height-.5)*2;
@@ -1912,8 +1941,11 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
     heroSheet.style.setProperty('--sheet-rx',(-y*1.25).toFixed(2)+'deg');
     heroSheet.style.setProperty('--sheet-ry',(x*1.65).toFixed(2)+'deg');
   },{passive:true});
-  hero.addEventListener('pointerleave',function(){
+  function resetHeroPointer(){
     ['--sheet-x','--sheet-y','--sheet-rx','--sheet-ry'].forEach(function(key){heroSheet.style.removeProperty(key);});
+  }
+  hero.addEventListener('pointerleave',function(){
+    if(!hero.classList.contains('hero-motion-paused')) resetHeroPointer();
   });
 
   // Build a single-open accordion for the homepage sections.
