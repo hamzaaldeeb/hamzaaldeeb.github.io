@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 132">
+
+<g fill="none" stroke-linecap="square">
+  <path d="M29 24v86m22-86v86m31-86v86m26-86v86m25-86v86m21-86v86M20 31h143m-143 25h143m-143 20h143m-143 25h143" stroke="#9fb9d1" stroke-width=".65" stroke-dasharray="3 3" opacity=".58"/>
+  <path d="M29 31h125v25h-21v45H29zM31 33h121v21h-21v45H31z" stroke="#f0c77d" stroke-width="1.25"/>
+  <path d="M51 31v70m31-70v70m26-70v70m25-70v25M29 56h104M29 76h104" stroke="#c8e3fb" stroke-width="1.55"/>
+  <path d="M55 59h23v13H55zM112 58h17v15h-17zM85 79h19v18H85zM33 79h14v18H33z" stroke="#93c5e6" stroke-opacity=".75" stroke-width=".7"/>
+  <path d="M113 60h15m-15 2h15m-15 2h15m-15 2h15m-15 2h15m-15 2h15 m-9-10v10" stroke="#f0c77d" stroke-opacity=".85" stroke-width=".65"/>
+  <path d="M29 17h125M29 15v4m22-4v4m31-4v4m26-4v4m25-4v4m21-4v4M17 31v70m-2-70h4m-4 25h4m-4 20h4m-4 25h4" stroke="#89afd1" stroke-width=".75"/>
+  <path d="M38 110v9h38m9 0h28v-9M164 56v45m-2-45h4m-4 45h4" stroke="#a3bfdd" stroke-opacity=".6" stroke-width=".7"/>
+</g>
+<rect x="27.2" y="29.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="27.2" y="54.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="27.2" y="74.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="27.2" y="99.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="49.2" y="29.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="49.2" y="54.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="49.2" y="74.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="49.2" y="99.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="80.2" y="29.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="80.2" y="54.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="80.2" y="74.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="80.2" y="99.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="106.2" y="29.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="106.2" y="54.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="106.2" y="74.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="106.2" y="99.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="131.2" y="29.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="131.2" y="54.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="131.2" y="74.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="131.2" y="99.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="152.2" y="29.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<rect x="152.2" y="54.2" width="3.6" height="3.6" fill="#f5cf8d"/>
+<!-- Fictional sample labels and dimensions, not a construction document. -->
+<g fill="#0b1527" opacity=".88">
+  <rect x="55" y="36" width="25" height="10" rx="2"/>
+  <rect x="87" y="38" width="20" height="10" rx="2"/>
+  <rect x="114" y="36" width="35" height="11" rx="2"/>
+  <rect x="117" y="82" width="15" height="10" rx="2"/>
+  <rect x="135" y="109" width="36" height="11" rx="2"/>
+  <rect x="107" y="6" width="25" height="9" rx="2"/>
+  <rect x="155" y="77" width="22" height="12" rx="2"/>
+</g>
+<g font-family="Tahoma, Noto Sans Arabic, sans-serif" text-anchor="middle" fill="#eff4fe" font-size="7" font-weight="700">
+  <text x="67" y="43" direction="rtl">صالة</text>
+  <text x="96" y="45" direction="rtl">مطبخ</text>
+  <text x="131" y="44" direction="rtl">غرفة نوم</text>
+  <text x="124" y="89" direction="rtl">حمام</text>
+</g>
+<g font-family="Tahoma, Noto Sans Arabic, sans-serif" text-anchor="middle" fill="#ffe0a0" font-size="7" font-weight="700">
+  <text x="120" y="13" direction="rtl">٤٫٢٠ م</text>
+  <text x="166" y="85" direction="rtl">٣٫٦٠ م</text>
+  <text x="153" y="117" direction="rtl">رسم توضيحي</text>
+</g>
+</svg>
