@@ -923,9 +923,9 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 @media print{.announce-bar{display:none}}
 @media (min-width:769px){.announce-bar{background:transparent;animation:none;border-bottom:0}.announce-track{background:#d00000;color:#fff;padding:3px 12px;font-size:1.25rem;line-height:1.3;border-radius:4px;margin:4px 0;animation:announce-scroll 9s linear infinite,announce-blink 1.2s ease-in-out infinite}}
 /* Background music */
-#site-music-credit{margin-top:.35rem;overflow-wrap:anywhere}
 </style>
 <!-- Pages deployment retry: 2026-11-11 -->
+<script src="/media/button-bubble.js" defer></script>
 </head>
 <body data-lang="ar">
 <div class="announce-bar" role="region" aria-label="إعلان"><div class="announce-track">تصميم إنشائي دقيق لمشروعك، اطلب خدمتك الآن<span style="display:inline-block;width:2.5em"></span>الحق عرض استخراج رخصة البناء في مكة المكرمة</div></div>
@@ -1793,13 +1793,6 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
   <div class="wrap">
     <div style="padding:8px 0;display:flex;gap:16px;flex-wrap:wrap"><a href="/makkah.html">الخدمات الهندسية في مكة المكرمة</a><a href="/articles.html">المكتبة الهندسية والمقالات</a></div>
     &copy; <span id="yr"></span> <span class="ar">حمزة أبو الديب</span><span class="en">Hamza Al Deeb</span>
-    <p id="site-music-credit">
-      <span class="ar">الموسيقى:</span><span class="en">Music:</span>
-      <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046" dir="ltr" lang="en">Dream Culture</a>
-      · <bdi lang="en">Kevin MacLeod (incompetech.com)</bdi>
-      · <a href="https://creativecommons.org/licenses/by/4.0/" dir="ltr">CC BY 4.0</a>
-      · <span class="ar">تم تقصير المقطوعة وضبطها لتتكرر وخفض صوتها جدًا.</span><span class="en">Shortened, looped and substantially lowered in volume.</span>
-    </p>
   </div>
 </footer>
 
@@ -2140,63 +2133,5 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 })();
 </script>
   <!-- hero-services-publish-refresh-2026-11-10 -->
-<audio id="site-music" loop preload="none" data-src="media/dream-culture-loop.mp3?v=2"></audio>
-<script>
-(function(){
-  const audio=document.getElementById('site-music');
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const gestures=['pointerdown','pointerup','mousedown','touchend','keydown','click'];
-  let listening=false;
-  let resumeOnReturn=false;
-  function watchGestures(watch){
-    if(watch===listening)return;
-    listening=watch;
-    gestures.forEach(function(type){
-      if(watch)document.addEventListener(type,onGesture,{capture:true,passive:true});
-      else document.removeEventListener(type,onGesture,true);
-    });
-  }
-  function startMusic(){
-    if(document.hidden||reduceMotion.matches||!audio.paused)return;
-    if(!audio.hasAttribute('src'))audio.src=audio.dataset.src;
-    audio.play().then(function(){
-      if(document.hidden||reduceMotion.matches)audio.pause();
-      else if(!audio.paused)watchGestures(false);
-    }).catch(function(){ /* Wait for a browser-recognized gesture if autoplay is blocked. */ });
-  }
-  function onGesture(event){
-    if(event.isTrusted)startMusic();
-  }
-  function pauseForBackground(){
-    if(!audio.paused){
-      resumeOnReturn=!reduceMotion.matches;
-      audio.pause();
-    }
-  }
-  function visibilityChanged(){
-    if(document.hidden){
-      pauseForBackground();
-    }else if(resumeOnReturn&&!reduceMotion.matches){
-      resumeOnReturn=false;
-      watchGestures(true);
-      startMusic();
-    }
-  }
-  function motionChanged(){
-    if(reduceMotion.matches){
-      resumeOnReturn=false;
-      watchGestures(false);
-      audio.pause();
-    }else watchGestures(true);
-  }
-  document.addEventListener('visibilitychange',visibilityChanged);
-  window.addEventListener('pagehide',pauseForBackground);
-  window.addEventListener('pageshow',visibilityChanged);
-  if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',motionChanged);
-  else reduceMotion.addListener(motionChanged);
-  motionChanged();
-  startMusic();
-})();
-</script>
 </body>
 </html>
