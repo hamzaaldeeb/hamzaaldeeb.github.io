@@ -2145,15 +2145,37 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 (function(){
   const audio=document.getElementById('site-music');
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const gestures=['pointerdown','pointerup','touchend','keydown','click'];
+  let listening=false;
+  function watchGestures(watch){
+    if(watch===listening)return;
+    listening=watch;
+    gestures.forEach(function(type){
+      if(watch)document.addEventListener(type,onGesture,{capture:true,passive:true});
+      else document.removeEventListener(type,onGesture,true);
+    });
+  }
+  function startMusic(){
+    if(reduceMotion.matches||!audio.paused)return;
+    if(!audio.hasAttribute('src'))audio.src=audio.dataset.src;
+    audio.play().then(function(){
+      if(reduceMotion.matches)audio.pause();
+      else if(!audio.paused)watchGestures(false);
+    }).catch(function(){ /* Wait for a browser-recognized gesture if autoplay is blocked. */ });
+  }
+  function onGesture(event){
+    if(event.isTrusted)startMusic();
+  }
   function motionChanged(){
-    if(reduceMotion.matches)audio.pause();
+    if(reduceMotion.matches){
+      watchGestures(false);
+      audio.pause();
+    }else watchGestures(true);
   }
   if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',motionChanged);
   else reduceMotion.addListener(motionChanged);
-  if(!reduceMotion.matches){
-    audio.src=audio.dataset.src;
-    audio.play().catch(function(){ /* The browser can refuse audible autoplay. */ });
-  }
+  motionChanged();
+  startMusic();
 })();
 </script>
 </body>
