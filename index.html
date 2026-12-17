@@ -2145,8 +2145,9 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 (function(){
   const audio=document.getElementById('site-music');
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const gestures=['pointerdown','pointerup','touchend','keydown','click'];
+  const gestures=['pointerdown','pointerup','mousedown','touchend','keydown','click'];
   let listening=false;
+  let resumeOnReturn=false;
   function watchGestures(watch){
     if(watch===listening)return;
     listening=watch;
@@ -2156,22 +2157,41 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
     });
   }
   function startMusic(){
-    if(reduceMotion.matches||!audio.paused)return;
+    if(document.hidden||reduceMotion.matches||!audio.paused)return;
     if(!audio.hasAttribute('src'))audio.src=audio.dataset.src;
     audio.play().then(function(){
-      if(reduceMotion.matches)audio.pause();
+      if(document.hidden||reduceMotion.matches)audio.pause();
       else if(!audio.paused)watchGestures(false);
     }).catch(function(){ /* Wait for a browser-recognized gesture if autoplay is blocked. */ });
   }
   function onGesture(event){
     if(event.isTrusted)startMusic();
   }
+  function pauseForBackground(){
+    if(!audio.paused){
+      resumeOnReturn=!reduceMotion.matches;
+      audio.pause();
+    }
+  }
+  function visibilityChanged(){
+    if(document.hidden){
+      pauseForBackground();
+    }else if(resumeOnReturn&&!reduceMotion.matches){
+      resumeOnReturn=false;
+      watchGestures(true);
+      startMusic();
+    }
+  }
   function motionChanged(){
     if(reduceMotion.matches){
+      resumeOnReturn=false;
       watchGestures(false);
       audio.pause();
     }else watchGestures(true);
   }
+  document.addEventListener('visibilitychange',visibilityChanged);
+  window.addEventListener('pagehide',pauseForBackground);
+  window.addEventListener('pageshow',visibilityChanged);
   if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',motionChanged);
   else reduceMotion.addListener(motionChanged);
   motionChanged();
