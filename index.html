@@ -923,13 +923,7 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 @media print{.announce-bar{display:none}}
 @media (min-width:769px){.announce-bar{background:transparent;animation:none;border-bottom:0}.announce-track{background:#d00000;color:#fff;padding:3px 12px;font-size:1.25rem;line-height:1.3;border-radius:4px;margin:4px 0;animation:announce-scroll 9s linear infinite,announce-blink 1.2s ease-in-out infinite}}
 /* Background music */
-#site-music-toggle:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:4px 12px;min-height:44px;border-radius:999px;border:1px solid #5f7295;background:#131d36;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.3);font:inherit;font-size:.83rem;line-height:1.35;font-weight:700;cursor:pointer}
-#site-music-toggle[data-playing]{border-color:var(--acc);color:var(--acc2)}
-#site-music-toggle:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
-#site-music-toggle[data-playing] .music-play,#site-music-toggle:not([data-playing]) .music-stop{display:none}
 #site-music-credit{margin-top:.35rem;overflow-wrap:anywhere}
-@media(max-width:600px){#site-music-toggle:not([hidden]){bottom:10px;inset-inline-start:10px}}
-@media print{#site-music-toggle:not([hidden]){display:none}}
 </style>
 <!-- Pages deployment retry: 2026-11-11 -->
 </head>
@@ -973,11 +967,6 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
       </a>
       <a class="makkah-service-link" href="/makkah.html"><span class="ar">تعرف على الخدمات الهندسية في مكة ←</span><span class="en">Engineering services in Makkah →</span></a>
       <div class="badge"><span class="ar">📍 مكة المكرمة، المملكة العربية السعودية</span><span class="en">📍 Makkah, Saudi Arabia</span></div>
-      <button id="site-music-toggle" type="button" hidden>
-        <span aria-hidden="true">♪</span>
-        <span class="music-play"><span class="ar">تشغيل الموسيقى</span><span class="en">Play music</span></span>
-        <span class="music-stop"><span class="ar">إيقاف الموسيقى</span><span class="en">Stop music</span></span>
-      </button>
     </div>
     <div class="hero-text">
       <div class="hero-kicker"><span class="ar">الديب للتصميم الإنشائي</span><span class="en">AL DEEB · STRUCTURAL DESIGN</span></div>
@@ -1809,7 +1798,7 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
       <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046" dir="ltr" lang="en">Dream Culture</a>
       · <bdi lang="en">Kevin MacLeod (incompetech.com)</bdi>
       · <a href="https://creativecommons.org/licenses/by/4.0/" dir="ltr">CC BY 4.0</a>
-      · <span class="ar">تم تقصير المقطوعة وضبطها لتتكرر وخفض صوتها.</span><span class="en">Shortened, looped and lowered in volume.</span>
+      · <span class="ar">تم تقصير المقطوعة وضبطها لتتكرر وخفض صوتها جدًا.</span><span class="en">Shortened, looped and substantially lowered in volume.</span>
     </p>
   </div>
 </footer>
@@ -2151,53 +2140,20 @@ section .wrap>h2::before{width:4px;height:20px;flex:0 0 4px}
 })();
 </script>
   <!-- hero-services-publish-refresh-2026-11-10 -->
-<audio id="site-music" loop preload="none" data-src="media/dream-culture-loop.mp3"></audio>
+<audio id="site-music" loop preload="none" data-src="media/dream-culture-loop.mp3?v=2"></audio>
 <script>
 (function(){
   const audio=document.getElementById('site-music');
-  const toggle=document.getElementById('site-music-toggle');
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const key='portfolio-music-stopped';
-  let stopped=false;
-  try{stopped=localStorage.getItem(key)==='yes';}catch(e){}
-
-  function update(){
-    toggle.hidden=reduceMotion.matches;
-    toggle.toggleAttribute('data-playing',!audio.paused && !audio.ended);
-  }
-  function remember(value){
-    stopped=value;
-    try{
-      if(stopped) localStorage.setItem(key,'yes');
-      else localStorage.removeItem(key);
-    }catch(e){}
-  }
-  function play(){
-    if(stopped || reduceMotion.matches)return;
-    if(!audio.hasAttribute('src'))audio.src=audio.dataset.src;
-    audio.play().catch(update);
-    update();
-  }
-  toggle.addEventListener('click',function(){
-    if(reduceMotion.matches)return;
-    if(!audio.paused){
-      remember(true);
-      audio.pause();
-    }else{
-      remember(false);
-      play();
-    }
-    update();
-  });
-  for(const event of ['play','pause','ended','error'])audio.addEventListener(event,update);
   function motionChanged(){
     if(reduceMotion.matches)audio.pause();
-    update();
   }
   if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',motionChanged);
   else reduceMotion.addListener(motionChanged);
-  update();
-  play();
+  if(!reduceMotion.matches){
+    audio.src=audio.dataset.src;
+    audio.play().catch(function(){ /* The browser can refuse audible autoplay. */ });
+  }
 })();
 </script>
 </body>
